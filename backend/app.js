@@ -1,44 +1,61 @@
-import express from "express";  // routing
-import helmet from "helmet";    // some security
+import express from "express";
+import helmet from "helmet";
 import errorHandler from "./middleware/errorHandler.js";
 import studentRouter from "./route/studentRouter.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import aiRouter from "./route/aiRouter.js";
-import sanitizeOutput from "./utils/sanitizeOutput.js";
 
 const app = express();
+
+// Allowed frontend URLs
+const allowedOrigins = (process.env.CLIENT_URL || "")
+    .split(",")
+    .map((url) => url.trim())
+    .filter((url) => url !== "");
+
+// CORS configuration
 app.use(cors({
-    origin: process.env.CLIENT_URL,
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
     credentials: true,
-    methods: ["GET", "POST", "PUT", "DELETE","OPTIONS"],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
-app.use(express.json()); //read json data from request body 
+
+app.use(express.json());
 
 app.use(cookieParser());
-app.use(helmet()); //add security header
-app.use("/api/students",studentRouter);
-app.use("/api/ai",aiRouter);
 
-app.get("/api/student",(req,res)=>{
+app.use(helmet());
+
+// Student routes
+app.use("/api/students", studentRouter);
+
+// AI routes
+app.use("/api/ai", aiRouter);
+
+// Simple student API
+app.get("/api/student", (req, res) => {
     res.json({
-        "message":"student api"
+        message: "student api"
     });
-}) ;
+});
 
+// Health check
 app.get("/health", (req, res) => {
     res.status(200).json({
-        success:true,
+        success: true,
         message: "Backend is running"
     });
 });
 
-//simple api
-
-/*app.get("/api/test",(req,res,next)=>{
-    next(new Error("demo error"))
-})*/
+// Error handling middleware
 app.use(errorHandler);
 
 export default app;
