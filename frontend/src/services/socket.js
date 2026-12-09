@@ -6,7 +6,7 @@ const socket = io(import.meta.env.VITE_SOCKET_URL, {
     withCredentials: true,
     autoconnect:false
     }
-);
+)
 
 socket.on("connect", () => {
     console.log("Connected to server:", socket.id);
