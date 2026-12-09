@@ -11,7 +11,7 @@ import Setting from './components/Setting'
 import ErrorBoundary from './components/ErrorBoundary'
 import { Routes, Route } from 'react-router-dom'
 import Crash from './pages/Crash'
-import ChatbotPage from './pages/ChatbotPage'
+import ChatbotPage from "./pages/ChatbotPage";
 
 const App = () => {
   return (
