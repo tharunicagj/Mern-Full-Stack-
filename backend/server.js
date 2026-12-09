@@ -16,8 +16,10 @@ const server = createServer(app);
 // Allowed frontend URLs
 const allowedOrigins = (process.env.CLIENT_URLS || "")
     .split(",")
-    .map((url) => url.trim())
+    .map((url) => url.trim().replace(/\/$/, ""))
     .filter((url) => url !== "");
+
+console.log("Allowed Socket.IO origins:", allowedOrigins);
 
 // Socket.IO configuration
 const io = new Server(server, {
@@ -31,11 +33,9 @@ const io = new Server(server, {
 // Socket authentication
 io.use(socketAuth);
 
-// When frontend connects
 io.on("connection", (socket) => {
     console.log("User connected:", socket.id);
 
-    // When frontend disconnects
     socket.on("disconnect", () => {
         console.log("User disconnected:", socket.id);
     });
