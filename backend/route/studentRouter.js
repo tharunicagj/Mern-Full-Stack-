@@ -1,37 +1,28 @@
 import express from "express";
-import {getStudents,addStudent,getStudent,updateStudent,deleteStudent} from "../controller/studentController.js";
-import validateSchema from "../middleware/validateSchema.js";
-import upload from "../middleware/upload.js";
-import { registerStudent ,loginStudent} from "../controller/studentController.js";
-// import  authMiddleware  from "../middleware/authMiddleware.js";
-import { getProfile } from "../controller/studentController.js";
-// import roleMiddleware from "../middleware/roleMiddleware.js";
-const router=express.Router();
 
-//router.get("/",getStudents);
-//router.post("/",upload.single("file"),validateSchema,addStudent);
-//router.post("/",authMiddleware,roleMiddleware("admin"),addStudent);
-//router.get("/",authMiddleware,roleMiddleware("admin","student"),getStudents);
-router.post("/",addStudent);
-router.get("/",getStudents);
-router.put("/:id",updateStudent);
-router.delete("/:id",deleteStudent);
-router.get("/:id",getStudent);
-// router.post("/register",registerStudent);
-// router.post("/login",loginStudent);
-// router.get("/profile",authMiddleware,getProfile);
+import {
+    getStudents,
+    addStudent,
+    getStudent,
+    updateStudent,
+    deleteStudent,
+    registerStudent,
+    loginStudent
+} from "../controller/studentController.js";
 
-// router.put("/:id",authMiddleware,roleMiddleware("admin"),updateStudent);
-// router.delete("/:id",authMiddleware,roleMiddleware("admin"),deleteStudent);
-// // router.post("/upload",upload.single("file"),(req,res)=>{
-//     if(!req.file)
-//     {
-//         return res.status(400).json({message:"No file uploaded"});
-//     }
-//     else{
-//          return res.status(200).json({message: "File uploaded successfully",file:req.file});
-//     }
-// })
+const router = express.Router();
 
+// Student registration
+router.post("/register", registerStudent);
+
+// Student login
+router.post("/login", loginStudent);
+
+// Student CRUD operations
+router.post("/", addStudent);
+router.get("/", getStudents);
+router.get("/:id", getStudent);
+router.put("/:id", updateStudent);
+router.delete("/:id", deleteStudent);
 
 export default router;
