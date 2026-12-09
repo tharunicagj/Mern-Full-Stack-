@@ -1,11 +1,25 @@
 import { io } from "socket.io-client";
 
 const socket = io(import.meta.env.VITE_SOCKET_URL, {
-    withCredentials: true,
-    auth: {
-        token: localStorage.getItem("token")
-    }
+    autoConnect: false,
+    withCredentials: true
 });
+
+export const connectSocket = () => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        console.log("No authentication token found");
+        return;
+    }
+
+    socket.auth = { token };
+    socket.connect();
+};
+
+export const disconnectSocket = () => {
+    socket.disconnect();
+};
 
 socket.on("connect", () => {
     console.log("Connected to server:", socket.id);

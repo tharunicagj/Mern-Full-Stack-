@@ -5,13 +5,13 @@ import upload from "../middleware/upload.js";
 import { registerStudent ,loginStudent} from "../controller/studentController.js";
 // import  authMiddleware  from "../middleware/authMiddleware.js";
 import { getProfile } from "../controller/studentController.js";
-//  import roleMiddleware from "../middleware/roleMiddleware.js";
+// import roleMiddleware from "../middleware/roleMiddleware.js";
 const router=express.Router();
 
-// router.get("/",getStudents);
+//router.get("/",getStudents);
 //router.post("/",upload.single("file"),validateSchema,addStudent);
-// router.post("/",authMiddleware,roleMiddleware("admin"),addStudent);
-// router.get("/",authMiddleware,roleMiddleware("admin","student"),getStudents);
+//router.post("/",authMiddleware,roleMiddleware("admin"),addStudent);
+//router.get("/",authMiddleware,roleMiddleware("admin","student"),getStudents);
 router.post("/",addStudent);
 router.get("/",getStudents);
 router.put("/:id",updateStudent);
