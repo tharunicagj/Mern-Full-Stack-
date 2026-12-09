@@ -48,9 +48,14 @@ export const registerStudent = async (student) => {
 
 // POST - Login student
 export const loginStudent = async (student) => {
-    const response = await axios.post(`${API_URL}/login`, student, {
-        withCredentials: true
-    });
+    const response = await axios.post(
+        `${API_URL}/login`,
+        student,
+        {
+            withCredentials: true
+        }
+    );
+
     return response.data;
 };
 

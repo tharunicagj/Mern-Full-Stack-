@@ -160,76 +160,69 @@ export const registerStudent = async (req, res) => {
   }
 };
 
-// login student
+/// Login student
 export const loginStudent = async (req, res) => {
-  try{
-    const student = await Student.findOne({ email: req.body.email }).select("+password");
+    try {
+        const student = await Student.findOne({
+            email: req.body.email
+        }).select("+password");
 
-    if(!student){
-      return res.status(404).json({
-        message: "Student not found"
-      });
+        if (!student) {
+            return res.status(404).json({
+                message: "Student not found"
+            });
+        }
+
+        const isMatch = await bcrypt.compare(
+            req.body.password,
+            student.password
+        );
+
+        if (!isMatch) {
+            return res.status(400).json({
+                message: "Invalid password"
+            });
+        }
+
+        const token = jwt.sign(
+            {
+                id: student._id.toString(),
+                name: student.name,
+                role: student.role
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: "1d"
+            }
+        );
+
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "none",
+            maxAge: 24 * 60 * 60 * 1000
+        });
+
+        logger.info("Student logged in", {
+            studentId: student._id
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Login successful",
+            student: {
+                id: student._id,
+                name: student.name,
+                email: student.email,
+                role: student.role
+            }
+        });
+
+    } catch (error) {
+        console.error("Login error:", error.message);
+
+        return res.status(500).json({
+            message: error.message
+        });
     }
-
-    const isMatch = await bcrypt.compare(req.body.password, student.password);
-
-    if(!isMatch){
-      return res.status(400).json({
-        message:"Invalid password"
-      });
-    }
-    //Audit log
-    logger.info("Student logged in", {
-      studentId: student._id,
-      email: student.email
-    });
-    
-//create jwt token
-    const token = jwt.sign(
-      {
-        id:student.id,
-        name:student.name,
-        role:student.role
-      },
-      process.env.JWT_SECRET,
-      {expiresIn: "1d"}
-    );
-
-    res.cookie("token",token,{
-      httpOnly:true,
-      secure:true,
-      sameSite:"none",
-      maxAge: 24 * 60 * 60 * 1000
-    });
-
-    res.json({
-      success:true,
-      message:"Login successful"
-    });
-
-  }catch(error){
-    console.log("Login error:", error.message);
-    res.status(500).json({
-      message: error.message
-    });
-  }
-};
-
-// get profile
-export const getProfile = async (req, res)=>{
-  try{
-    const student = await Student.findById(
-      req.user.id
-    ).select("-password");
-
-    res.json({
-      success:true,
-      student
-    });
-
-  } catch (error) {
-    res.status(500).json({
-      message: error.message
-    });
-  }
 };

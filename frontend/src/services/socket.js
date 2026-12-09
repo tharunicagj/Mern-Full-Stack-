@@ -2,19 +2,14 @@ import { io } from "socket.io-client";
 
 const socket = io(import.meta.env.VITE_SOCKET_URL, {
     autoConnect: false,
-    withCredentials: true
+    withCredentials: true,
+    transports: ["websocket", "polling"]
 });
 
 export const connectSocket = () => {
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-        console.log("No authentication token found");
-        return;
+    if (!socket.connected) {
+        socket.connect();
     }
-
-    socket.auth = { token };
-    socket.connect();
 };
 
 export const disconnectSocket = () => {

@@ -2,26 +2,30 @@ import jwt from "jsonwebtoken";
 
 const socketAuth = (socket, next) => {
     try {
-        // Get token from frontend Socket.IO auth
-        const token = socket.handshake.auth?.token;
+        const cookieHeader = socket.handshake.headers.cookie || "";
 
-        // Check token
+        const token = cookieHeader
+            .split(";")
+            .find((item) => item.trim().startsWith("token="))
+            ?.split("=")
+            .slice(1)
+            .join("=");
+
         if (!token) {
             return next(new Error("Authentication required"));
         }
 
-        // Verify JWT
         const decoded = jwt.verify(
-            token,
+            decodeURIComponent(token),
             process.env.JWT_SECRET
         );
 
-        // Store authenticated user
         socket.user = decoded;
 
         next();
 
     } catch (error) {
+        console.error("Socket authentication error:", error.message);
         next(new Error("Invalid or Expired token"));
     }
 };
