@@ -1,10 +1,11 @@
 import React from 'react'
 
 const Crash = () => {
-    throw new Error("Database password is wrong")
-  return (
-    <div>Crash</div>
-  )
+    return (
+        <div>
+            <h1>Application is running successfully!</h1>
+        </div>
+    )
 }
 
 export default Crash

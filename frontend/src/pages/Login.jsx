@@ -1,166 +1,86 @@
-/*import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import React, { useState } from "react";
+import axios from "axios";
 
 function Login() {
-  return (
-    <Card className="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>Login to your account</CardTitle>
-        <CardDescription>
-          Enter your email below to login to your account
-        </CardDescription>
-        <CardAction>
-          <Button variant="link">Sign Up</Button>
-        </CardAction>
-      </CardHeader>
-      <CardContent>
-        <form>
-          <div className="flex flex-col gap-6">
-            <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="m@example.com"
-                required
-              />
-            </div>
-            <div className="grid gap-2">
-              <div className="flex items-center">
-                <Label htmlFor="password">Password</Label>
-                <a
-                  href="#"
-                  className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+    const [formData, setFormData] = useState({
+        email: "",
+        password: ""
+    });
+
+    const [message, setMessage] = useState("");
+
+    const handleChange = (e) => {+
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        try {
+            const response = await axios.post(
+                "http://localhost:5000/api/students/login",
+                formData,
+                {
+                    withCredentials: true
+                }
+            );
+
+            setMessage(response.data.message);
+        } catch (error) {
+            setMessage(
+                error.response?.data?.message || "Login failed"
+            );
+        }
+    };
+
+    return (
+        <div className="min-h-screen flex items-center justify-center bg-gray-100">
+            <form
+                onSubmit={handleSubmit}
+                className="bg-white p-8 rounded-xl shadow-md w-96"
+            >
+                <h2 className="text-2xl font-bold text-center mb-6">
+                    Student Login
+                </h2>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter Email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full border p-3 rounded mb-4"
+                    required
+                />
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter Password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    className="w-full border p-3 rounded mb-4"
+                    required
+                />
+
+                <button
+                    type="submit"
+                    className="w-full bg-blue-600 text-white p-3 rounded hover:bg-blue-700"
                 >
-                  Forgot your password?
-                </a>
-              </div>
-              <Input id="password" type="password" required />
-            </div>
-          </div>
-        </form>
-      </CardContent>
-      <CardFooter className="flex-col gap-2">
-        <Button type="submit" className="w-full">
-          Login
-        </Button>
-        <Button variant="outline" className="w-full">
-          Login with Google
-        </Button>
-      </CardFooter>
-    </Card>
-  )
-}
-export default Login*/
-import React from 'react'
+                    Login
+                </button>
 
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-
-function Login({ onLoginSuccess }) {
-
-  const handleLogin = (e) => {
-    e.preventDefault()
-
-    // Basic frontend login demonstration
-    onLoginSuccess()
-  }
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-
-      <Card className="w-full max-w-sm">
-
-        <CardHeader>
-          <CardTitle>Login to your account</CardTitle>
-
-          <CardDescription>
-            Enter your email below to login to your account
-          </CardDescription>
-
-          <CardAction>
-            <Button variant="link" type="button">
-              Sign Up
-            </Button>
-          </CardAction>
-        </CardHeader>
-
-        <form onSubmit={handleLogin}>
-
-          <CardContent>
-            <div className="flex flex-col gap-6">
-
-              <div className="grid gap-2">
-                <Label htmlFor="email">Email</Label>
-
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="m@example.com"
-                  required
-                />
-              </div>
-
-              <div className="grid gap-2">
-                <div className="flex items-center">
-                  <Label htmlFor="password">Password</Label>
-
-                  <a
-                    href="#"
-                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                  >
-                    Forgot your password?
-                  </a>
-                </div>
-
-                <Input
-                  id="password"
-                  type="password"
-                  required
-                />
-              </div>
-
-            </div>
-          </CardContent>
-
-          <CardFooter className="flex-col gap-2">
-
-            <Button type="submit" className="w-full">
-              Login
-            </Button>
-
-            <Button variant="outline" type="button" className="w-full">
-              Login with Google
-            </Button>
-
-          </CardFooter>
-
-        </form>
-
-      </Card>
-
-    </div>
-  )
+                {message && (
+                    <p className="text-center mt-4 text-sm">
+                        {message}
+                    </p>
+                )}
+            </form>
+        </div>
+    );
 }
 
-export default Login
+export default Login;

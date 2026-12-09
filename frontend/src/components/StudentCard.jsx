@@ -14,4 +14,4 @@ function Studentcard(props) {
   )
 }
 
-export default Studentcard
+export default Studentcard;

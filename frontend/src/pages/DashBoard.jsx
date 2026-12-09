@@ -3,44 +3,58 @@ import { Button } from "@/components/ui/button"
 import Studentcard from '../components/Studentcard'
 import StudentForm from "../components/StudentForm"
 import StudentDetails from "@/components/StudentDetails"
-import { useEffect,useState}from "react" 
-
-
+import { useEffect, useState } from "react"
+import socket from "../services/socket";
 
 function Dashboard() {
-  const [students, setStudents] = useState([]);
 
-  useEffect(() => {
-    document.title ="Student count"+students.length
-  },[students])
-  const addStudent=(student)=>{
-    setStudents([...students,student])
-  }
+    const [students, setStudents] = useState([]);
 
-  return (
-//     <div className="flex-1 bg-green-100 p-6">
-//       <h2 className="mb-5 text-2xl font-bold">
-//         Dashboard
-//       </h2>
-//       <div className="grid grid-cols-3 ">
-//         <Studentcard Name="Kavisri" roll="23"/>
-//         <Studentcard Name="Aswatha" roll="03"/>
-//         <Studentcard Name="Dhanya" roll="07"/>
-//         </div>
-//        </div>
-<>
-<h1>Dashboard</h1>
-<p>Students count:{students.length}</p>
-<StudentForm addOn={addStudent}/>
-<>
-{students.map((s,index)=>(
-  <StudentDetails key={index} {...s}/>
+    // Update document title
+    useEffect(() => {
+        document.title = "Student count " + students.length;
+    }, [students]);
 
-)
-)}
-</>
+    // Check Socket.IO connection
+    useEffect(() => {
 
-</>
-  )}
+        const handleConnect = () => {
+            console.log("Dashboard connected:", socket.id);
+        };
 
-export default Dashboard
+        const handleError = (error) => {
+            console.log("Socket error:", error.message);
+        };
+
+        socket.on("connect", handleConnect);
+        socket.on("connect_error", handleError);
+
+        if (socket.connected) {
+            console.log("Dashboard connected:", socket.id);
+        }
+
+        return () => {
+            socket.off("connect", handleConnect);
+            socket.off("connect_error", handleError);
+        };
+
+    }, []);
+
+    // Add student
+    const addStudent = (student) => {
+        setStudents([...students, student]);
+    };
+
+    return (
+        <div>
+            <h1>Student Dashboard</h1>
+            <p> Welcome to Student Management System!</p>
+
+            <p>Check the browser console for Socket.IO connection status</p>
+            </div>
+
+        
+    );
+}
+
+export default Dashboard;

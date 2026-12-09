@@ -40,4 +40,4 @@ const StudentForm = ({addOn}) => {
   )
 }
 
-export default StudentForm
+export default StudentForm;

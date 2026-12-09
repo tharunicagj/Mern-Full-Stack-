@@ -11,4 +11,4 @@ const StudentDetails = ({Name,email,age,course}) => {
   )
 }
 
-export default StudentDetails
+export default StudentDetails;

@@ -10,10 +10,10 @@ const Sidebar = () => {
       <Link to="/about" className="mt-3">About</Link>
       <Link to="/student" className="mt-3">Students</Link>
       <Link to="/setting" className="mt-3">Settings</Link>
-       <Link to="/crash" className="mt-3">Crash Test</Link>
-    
+      <Link to="/crash" className="mt-3">Crash Test</Link>
+      <Link to="/chatbot" className="mt-3">AI Chatbot</Link>
     </div>
   )
 }
 
-export default Sidebar
+export default Sidebar;

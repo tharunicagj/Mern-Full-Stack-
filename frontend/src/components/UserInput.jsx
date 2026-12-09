@@ -24,4 +24,4 @@ const UserInput = () => {
   )
 }
 
-export default UserInput
+export default UserInput;
