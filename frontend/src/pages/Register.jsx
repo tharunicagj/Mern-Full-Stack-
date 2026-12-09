@@ -1,6 +1,5 @@
 import {useState} from "react";
-import {registerStudent} from "../services/studentApi";
-
+import { registerStudent } from "../services/StudentApi";
 function Register(){
     const [form,setForm]=useState({
         name:"",
