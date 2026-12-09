@@ -14,7 +14,7 @@ const PORT = process.env.PORT || 5000;
 const server = createServer(app);
 
 // Allowed frontend URLs
-const allowedOrigins = (process.env.CLIENT_URL || "")
+const allowedOrigins = (process.env.CLIENT_URLS || "")
     .split(",")
     .map((url) => url.trim())
     .filter((url) => url !== "");
