@@ -51,7 +51,7 @@ export const addStudent = async (req, res) =>
       });
     }else{
       return res.status(201).json({
-        message:"Student created Successfully",student
+        message:"Student created successfully",student
       });
     }
 
