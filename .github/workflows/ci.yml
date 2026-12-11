@@ -39,7 +39,7 @@ jobs:
           VITE_SOCKET_URL: https://mern-full-stack-backend-yacx.onrender.com
 
  # 2. Backend tests
-backend-test:
+backend:
   name: Backend Tests
   runs-on: ubuntu-latest
 
