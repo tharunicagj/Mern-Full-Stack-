@@ -1,4 +1,4 @@
-name: Mern Full Stack
+name: PulseWorks AI CI
 
 on:
   push:
@@ -15,27 +15,25 @@ jobs:
     runs-on: ubuntu-latest
 
     defaults:
-      run: 
-        working-directory: frontend
+      run:
+        working-directory: client
 
     steps:
-       - name: Get project code
-         uses: actions/checkout@v4
+      - name: Get project code
+        uses: actions/checkout@v4
 
-       - name: Setup Node.js
-         uses: actions/setup-node@v4
-         with:
-           node-version: 29
-           cache: npm
-           cache-dependency-path: frontend/package-lock.json
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
 
-       - name: Install frontend packages
-         run: npm ci
+      - name: Install frontend packages
+        run: npm ci
 
-       - name: Build frontend
-         run: npm run build
-         env:
-           VITE_API_URL: https://mern-full-stack-backend-yacx.onrender.com
-           VITE_SOCKET_URL: https://mern-full-stack-backend-yacx.onrender.com     
-
-
+      - name: Build frontend
+        run: npm run build
+        env:
+          VITE_API_URL: https://pulseworks-ai.onrender.com
+          VITE_SOCKET_URL: https://pulseworks-ai.onrender.com
