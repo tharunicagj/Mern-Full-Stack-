@@ -38,8 +38,8 @@ jobs:
           VITE_API_URL: https://mern-full-stack-backend-yacx.onrender.com
           VITE_SOCKET_URL: https://mern-full-stack-backend-yacx.onrender.com
 
- # 2. Backend tests
-backend:
+# 2. Backend tests
+backend-test:
   name: Backend Tests
   runs-on: ubuntu-latest
 
@@ -68,4 +68,4 @@ backend:
       env:
         MONGO_URI: ${{ secrets.MONGO_URI }}
         JWT_SECRET: ${{ secrets.JWT_SECRET }}
-        NODE_ENV: test
+        NODE_ENV: test 
