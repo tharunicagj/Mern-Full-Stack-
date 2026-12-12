@@ -9,7 +9,7 @@ dotenv.config();
 const app = express();
 app.use(cors({
     origin: ["http://localhost:5173", 
-    "https://mern-full-stack-btg9.vercel.app"]
+    "https://mern-full-stack-avl5.vercel.app"]
 }));
 app.use(express.json());
 
