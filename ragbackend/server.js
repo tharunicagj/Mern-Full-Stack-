@@ -8,7 +8,8 @@ import documentRoutes from "./routes/documentRoutes.js";
 dotenv.config();
 const app = express();
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: ["http://localhost:5173", 
+    "https://mern-full-stack-btg9.vercel.app"]
 }));
 app.use(express.json());
 
